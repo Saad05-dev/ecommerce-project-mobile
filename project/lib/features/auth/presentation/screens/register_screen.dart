@@ -1,4 +1,9 @@
+import 'package:firebase_auth/firebase_auth.dart';
+
+import '../../data/auth_service.dart';
+
 import 'package:flutter/material.dart';
+
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../shared/widgets/custom_button.dart';
@@ -19,6 +24,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _agreeTerms = true;
+  final AuthService _authService = AuthService();
+  bool _isLoading = false;
 
   @override
   void dispose() {
@@ -28,18 +35,71 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
-  void _onSignUp() {
+  Future<void> _onSignUp() async {
+    if (_isLoading) return;
+
     if (!_formKey.currentState!.validate()) return;
+
     if (!_agreeTerms) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Please accept Terms & Privacy Policy')),
       );
       return;
     }
-    // connect to Firebase Auth + save user in MongoDB API here
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Account created')),
-    );
+
+    setState(() {
+      _isLoading = true;
+    });
+
+    try {
+      await _authService.register(
+        _nameController.text,
+        _emailController.text,
+        _passwordController.text,
+      );
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Account created successfully'),
+          backgroundColor: Colors.green,
+        ),
+      );
+    } on FirebaseAuthException catch (e) {
+      String message = 'Registration failed';
+
+      if (e.code == 'email-already-in-use') {
+        message = 'This email is already in use';
+      } else if (e.code == 'weak-password') {
+        message = 'Password is too weak';
+      } else if (e.code == 'invalid-email') {
+        message = 'Invalid email address';
+      } else if (e.code == 'network-request-failed') {
+        message = 'Check your internet connection';
+      }
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(message), backgroundColor: Colors.red),
+      );
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Could not complete registration'),
+          backgroundColor: Colors.red,
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
   }
 
   @override
@@ -187,7 +247,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ),
                         ),
                         const SizedBox(height: 24),
-                        CustomButton(text: 'Sign Up', onPressed: _onSignUp),
+                        CustomButton(
+                          text: 'Sign Up',
+                          onPressed: _onSignUp,
+                          isLoading: _isLoading,
+                        ),
                         const Spacer(),
                         const SizedBox(height: 28),
                         Row(
