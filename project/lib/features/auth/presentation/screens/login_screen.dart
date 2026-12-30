@@ -1,4 +1,9 @@
+import 'package:firebase_auth/firebase_auth.dart';
+
+import '../../data/auth_service.dart';
+
 import 'package:flutter/material.dart';
+
 import '../../../../core/routes/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/validators.dart';
@@ -19,6 +24,8 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _rememberMe = false;
+  final AuthService _authService = AuthService();
+  bool _isLoading = false;
 
   @override
   void dispose() {
@@ -27,12 +34,53 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  void _onSignIn() {
+  Future<void> _onSignIn() async {
+    if (_isLoading) return;
+
     if (!_formKey.currentState!.validate()) return;
-    // connect to Firebase Auth service here
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Signed in')),
-    );
+
+    setState(() {
+      _isLoading = true;
+    });
+
+    try {
+      await _authService.login(_emailController.text, _passwordController.text);
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Login successful'),
+          backgroundColor: Colors.green,
+        ),
+      );
+    } on FirebaseAuthException catch (e) {
+      String message = 'Login failed';
+
+      if (e.code == 'invalid-credential' ||
+          e.code == 'user-not-found' ||
+          e.code == 'wrong-password') {
+        message = 'Incorrect email or password';
+      } else if (e.code == 'invalid-email') {
+        message = 'Invalid email address';
+      } else if (e.code == 'network-request-failed') {
+        message = 'Check your internet connection';
+      } else if (e.code == 'too-many-requests') {
+        message = 'Too many attempts. Try again later';
+      }
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(message), backgroundColor: Colors.red),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
   }
 
   @override
@@ -119,9 +167,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             GestureDetector(
-                              onTap: () => setState(
-                                () => _rememberMe = !_rememberMe,
-                              ),
+                              onTap: () =>
+                                  setState(() => _rememberMe = !_rememberMe),
                               child: Row(
                                 children: [
                                   AuthToggleWidget(
@@ -154,7 +201,11 @@ class _LoginScreenState extends State<LoginScreen> {
                           ],
                         ),
                         const SizedBox(height: 24),
-                        CustomButton(text: 'Sign In', onPressed: _onSignIn),
+                        CustomButton(
+                          text: 'Sign In',
+                          onPressed: _onSignIn,
+                          isLoading: _isLoading,
+                        ),
                         const Spacer(),
                         const SizedBox(height: 28),
                         Row(
@@ -212,11 +263,7 @@ class _BackCircleButton extends StatelessWidget {
         child: const SizedBox(
           width: 40,
           height: 40,
-          child: Icon(
-            Icons.arrow_back,
-            size: 18,
-            color: AppColors.onSurface,
-          ),
+          child: Icon(Icons.arrow_back, size: 18, color: AppColors.onSurface),
         ),
       ),
     );
