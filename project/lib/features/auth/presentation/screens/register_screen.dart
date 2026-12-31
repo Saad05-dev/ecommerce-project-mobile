@@ -73,189 +73,181 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            return SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: constraints.maxHeight - 44,
-                ),
-                child: IntrinsicHeight(
-                  child: Form(
-                    key: _formKey,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: Material(
-                            color: AppColors.surfaceLowest,
-                            shape: const CircleBorder(),
-                            child: InkWell(
-                              customBorder: const CircleBorder(),
-                              onTap: () => Navigator.maybePop(context),
-                              child: const SizedBox(
-                                width: 40,
-                                height: 40,
-                                child: Icon(
-                                  Icons.arrow_back,
-                                  size: 18,
-                                  color: AppColors.onSurface,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 430),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Material(
+                        color: AppColors.surfaceLowest,
+                        shape: const CircleBorder(),
+                        child: InkWell(
+                          customBorder: const CircleBorder(),
+                          onTap: () => Navigator.maybePop(context),
+                          child: const SizedBox(
+                            width: 44,
+                            height: 44,
+                            child: Icon(
+                              Icons.arrow_back,
+                              size: 20,
+                              color: AppColors.onSurface,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 28),
+                    const Text(
+                      'Create your account',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 30,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: -0.4,
+                        color: AppColors.onSurface,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 12),
+                      child: Text(
+                        'Provide your full name, email, and password to create your account and get started.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 14.5,
+                          height: 1.5,
+                          color: AppColors.textMuted,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 36),
+                    SocialAuthRowWidget(
+                      isLoading: _isLoading,
+                      onGoogleTap: _onGoogleSignUp,
+                    ),
+                    const SizedBox(height: 24),
+                    const Text(
+                      'or',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: AppColors.textMuted,
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    CustomTextField(
+                      controller: _nameController,
+                      label: 'Full Name',
+                      hint: 'Ethan Miller',
+                      validator: (val) =>
+                          Validators.requiredField(val, 'Full name'),
+                    ),
+                    const SizedBox(height: 20),
+                    CustomTextField(
+                      controller: _emailController,
+                      label: 'Email Address',
+                      hint: 'ethan_miller007@gmail.com',
+                      keyboardType: TextInputType.emailAddress,
+                      validator: Validators.email,
+                    ),
+                    const SizedBox(height: 20),
+                    CustomTextField(
+                      controller: _passwordController,
+                      label: 'Password',
+                      hint: 'Create a password',
+                      isPassword: true,
+                      textInputAction: TextInputAction.done,
+                      validator: Validators.password,
+                    ),
+                    const SizedBox(height: 20),
+                    GestureDetector(
+                      onTap: () => setState(() => _agreeTerms = !_agreeTerms),
+                      child: Row(
+                        children: [
+                          AuthToggleWidget(
+                            value: _agreeTerms,
+                            onChanged: (val) =>
+                                setState(() => _agreeTerms = val),
+                          ),
+                          const SizedBox(width: 10),
+                          const Flexible(
+                            child: Text.rich(
+                              TextSpan(
+                                style: TextStyle(
+                                  fontSize: 13.5,
+                                  color: AppColors.textMuted,
                                 ),
+                                children: [
+                                  TextSpan(text: 'I agree to the '),
+                                  TextSpan(
+                                    text: 'Terms',
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.onSurface,
+                                    ),
+                                  ),
+                                  TextSpan(text: ' & '),
+                                  TextSpan(
+                                    text: 'Privacy Policy',
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.onSurface,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ),
-                        ),
-                        const SizedBox(height: 20),
+                        ],
+                      ),
+                    ),
+                    if (_errorMessage != null) ...[
+                      const SizedBox(height: 18),
+                      AuthErrorBannerWidget(message: _errorMessage!),
+                    ],
+                    const SizedBox(height: 28),
+                    CustomButton(
+                      text: 'Sign Up',
+                      isLoading: _isLoading,
+                      onPressed: _onSignUp,
+                    ),
+                    const SizedBox(height: 36),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
                         const Text(
-                          'Create your account',
-                          textAlign: TextAlign.center,
+                          'Already have an account? ',
                           style: TextStyle(
-                            fontSize: 26,
-                            fontWeight: FontWeight.w600,
-                            letterSpacing: -0.3,
-                            color: AppColors.onSurface,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        const Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 12),
-                          child: Text(
-                            'Provide your full name, email, and password to create your account and get started.',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 13,
-                              height: 1.45,
-                              color: AppColors.textMuted,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 28),
-                        SocialAuthRowWidget(
-                          isLoading: _isLoading,
-                          onGoogleTap: _onGoogleSignUp,
-                        ),
-                        const SizedBox(height: 20),
-                        const Text(
-                          'or',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 13,
+                            fontSize: 14.5,
                             color: AppColors.textMuted,
                           ),
                         ),
-                        const SizedBox(height: 16),
-                        CustomTextField(
-                          controller: _nameController,
-                          label: 'Full Name',
-                          hint: 'Ethan Miller',
-                          validator: (val) =>
-                              Validators.requiredField(val, 'Full name'),
-                        ),
-                        const SizedBox(height: 16),
-                        CustomTextField(
-                          controller: _emailController,
-                          label: 'Email Address',
-                          hint: 'ethan_miller007@gmail.com',
-                          keyboardType: TextInputType.emailAddress,
-                          validator: Validators.email,
-                        ),
-                        const SizedBox(height: 16),
-                        CustomTextField(
-                          controller: _passwordController,
-                          label: 'Password',
-                          hint: 'Create a password',
-                          isPassword: true,
-                          textInputAction: TextInputAction.done,
-                          validator: Validators.password,
-                        ),
-                        const SizedBox(height: 16),
                         GestureDetector(
-                          onTap: () =>
-                              setState(() => _agreeTerms = !_agreeTerms),
-                          child: Row(
-                            children: [
-                              AuthToggleWidget(
-                                value: _agreeTerms,
-                                onChanged: (val) =>
-                                    setState(() => _agreeTerms = val),
-                              ),
-                              const SizedBox(width: 8),
-                              const Flexible(
-                                child: Text.rich(
-                                  TextSpan(
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      color: AppColors.textMuted,
-                                    ),
-                                    children: [
-                                      TextSpan(text: 'I agree to the '),
-                                      TextSpan(
-                                        text: 'Terms',
-                                        style: TextStyle(
-                                          fontWeight: FontWeight.w600,
-                                          color: AppColors.onSurface,
-                                        ),
-                                      ),
-                                      TextSpan(text: ' & '),
-                                      TextSpan(
-                                        text: 'Privacy Policy',
-                                        style: TextStyle(
-                                          fontWeight: FontWeight.w600,
-                                          color: AppColors.onSurface,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ],
+                          onTap: () => Navigator.pop(context),
+                          child: const Text(
+                            'Sign In',
+                            style: TextStyle(
+                              fontSize: 14.5,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.onSurface,
+                            ),
                           ),
-                        ),
-                        if (_errorMessage != null) ...[
-                          const SizedBox(height: 16),
-                          AuthErrorBannerWidget(message: _errorMessage!),
-                        ],
-                        const SizedBox(height: 24),
-                        CustomButton(
-                          text: 'Sign Up',
-                          isLoading: _isLoading,
-                          onPressed: _onSignUp,
-                        ),
-                        const Spacer(),
-                        const SizedBox(height: 28),
-                        Wrap(
-                          alignment: WrapAlignment.center,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [
-                            const Text(
-                              'Already have an account? ',
-                              style: TextStyle(
-                                fontSize: 13,
-                                color: AppColors.textMuted,
-                              ),
-                            ),
-                            GestureDetector(
-                              onTap: () => Navigator.pop(context),
-                              child: const Text(
-                                'Sign In',
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.onSurface,
-                                ),
-                              ),
-                            ),
-                          ],
                         ),
                       ],
                     ),
-                  ),
+                  ],
                 ),
               ),
-            );
-          },
+            ),
+          ),
         ),
       ),
     );

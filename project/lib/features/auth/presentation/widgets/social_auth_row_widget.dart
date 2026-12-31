@@ -16,7 +16,7 @@ class SocialAuthRowWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
-      height: 48,
+      height: 54,
       child: Material(
         color: AppColors.surfaceLowest,
         borderRadius: BorderRadius.circular(999),
@@ -27,15 +27,15 @@ class SocialAuthRowWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               SizedBox(
-                width: 18,
-                height: 18,
+                width: 20,
+                height: 20,
                 child: CustomPaint(painter: _GoogleLogoPainter()),
               ),
               SizedBox(width: 10),
               Text(
                 'Continue with Google',
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: 15,
                   fontWeight: FontWeight.w500,
                   color: AppColors.onSurface,
                 ),

@@ -32,7 +32,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
   Widget build(BuildContext context) {
     final pillBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(999),
-      borderSide: BorderSide.none,
+      borderSide: const BorderSide(color: Color(0xFFE6E6E6), width: 1),
     );
 
     return Column(
@@ -41,11 +41,12 @@ class _CustomTextFieldState extends State<CustomTextField> {
         Text(
           widget.label,
           style: const TextStyle(
-            fontSize: 13,
+            fontSize: 14,
+            fontWeight: FontWeight.w500,
             color: AppColors.fieldLabel,
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 10),
         TextFormField(
           controller: widget.controller,
           obscureText: widget.isPassword && _obscureText,
@@ -53,26 +54,28 @@ class _CustomTextFieldState extends State<CustomTextField> {
           textInputAction: widget.textInputAction,
           validator: widget.validator,
           style: const TextStyle(
-            fontSize: 14,
+            fontSize: 15,
             color: AppColors.onSurface,
           ),
           decoration: InputDecoration(
             hintText: widget.hint,
             hintStyle: const TextStyle(
-              fontSize: 14,
+              fontSize: 15,
               color: AppColors.textMuted,
             ),
             filled: true,
             fillColor: AppColors.surfaceLowest,
+            hoverColor: Colors.transparent,
             contentPadding: const EdgeInsets.symmetric(
-              horizontal: 20,
-              vertical: 14,
+              horizontal: 22,
+              vertical: 18,
             ),
             border: pillBorder,
             enabledBorder: pillBorder,
+            disabledBorder: pillBorder,
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(999),
-              borderSide: const BorderSide(color: AppColors.primary, width: 1),
+              borderSide: const BorderSide(color: AppColors.primary, width: 1.2),
             ),
             errorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(999),
@@ -83,16 +86,19 @@ class _CustomTextFieldState extends State<CustomTextField> {
               borderSide: const BorderSide(color: AppColors.error, width: 1),
             ),
             suffixIcon: widget.isPassword
-                ? IconButton(
-                    icon: Icon(
-                      _obscureText
-                          ? Icons.visibility_off_outlined
-                          : Icons.visibility_outlined,
-                      size: 18,
-                      color: AppColors.textMuted,
+                ? Padding(
+                    padding: const EdgeInsets.only(right: 6),
+                    child: IconButton(
+                      icon: Icon(
+                        _obscureText
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
+                        size: 21,
+                        color: AppColors.textMuted,
+                      ),
+                      onPressed: () =>
+                          setState(() => _obscureText = !_obscureText),
                     ),
-                    onPressed: () =>
-                        setState(() => _obscureText = !_obscureText),
                   )
                 : null,
           ),

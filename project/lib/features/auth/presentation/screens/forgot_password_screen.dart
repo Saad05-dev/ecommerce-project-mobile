@@ -57,91 +57,96 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Material(
-                    color: AppColors.surfaceLowest,
-                    shape: const CircleBorder(),
-                    child: InkWell(
-                      customBorder: const CircleBorder(),
-                      onTap: () => Navigator.maybePop(context),
-                      child: const SizedBox(
-                        width: 40,
-                        height: 40,
-                        child: Icon(
-                          Icons.arrow_back,
-                          size: 18,
-                          color: AppColors.onSurface,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 430),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Material(
+                        color: AppColors.surfaceLowest,
+                        shape: const CircleBorder(),
+                        child: InkWell(
+                          customBorder: const CircleBorder(),
+                          onTap: () => Navigator.maybePop(context),
+                          child: const SizedBox(
+                            width: 44,
+                            height: 44,
+                            child: Icon(
+                              Icons.arrow_back,
+                              size: 20,
+                              color: AppColors.onSurface,
+                            ),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ),
-                const SizedBox(height: 28),
-                const Text(
-                  'Forgot Password?',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: -0.3,
-                    color: AppColors.onSurface,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 12),
-                  child: Text(
-                    'Enter your email address and we will send you a link to reset your password.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 13,
-                      height: 1.45,
-                      color: AppColors.textMuted,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 32),
-                CustomTextField(
-                  controller: _emailController,
-                  label: 'Email Address',
-                  hint: 'ethan_miller007@gmail.com',
-                  keyboardType: TextInputType.emailAddress,
-                  textInputAction: TextInputAction.done,
-                  validator: Validators.email,
-                ),
-                if (_errorMessage != null) ...[
-                  const SizedBox(height: 16),
-                  AuthErrorBannerWidget(message: _errorMessage!),
-                ],
-                const SizedBox(height: 24),
-                CustomButton(
-                  text: 'Send Reset Link',
-                  isLoading: _isLoading,
-                  onPressed: _onSendReset,
-                ),
-                const SizedBox(height: 20),
-                Center(
-                  child: GestureDetector(
-                    onTap: () => Navigator.pop(context),
-                    child: const Text(
-                      'Back to Sign In',
+                    const SizedBox(height: 36),
+                    const Text(
+                      'Forgot Password?',
+                      textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: 30,
                         fontWeight: FontWeight.w600,
+                        letterSpacing: -0.4,
                         color: AppColors.onSurface,
                       ),
                     ),
-                  ),
+                    const SizedBox(height: 10),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 12),
+                      child: Text(
+                        'Enter your email address and we will send you a link to reset your password.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 14.5,
+                          height: 1.5,
+                          color: AppColors.textMuted,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 36),
+                    CustomTextField(
+                      controller: _emailController,
+                      label: 'Email Address',
+                      hint: 'ethan_miller007@gmail.com',
+                      keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.done,
+                      validator: Validators.email,
+                    ),
+                    if (_errorMessage != null) ...[
+                      const SizedBox(height: 18),
+                      AuthErrorBannerWidget(message: _errorMessage!),
+                    ],
+                    const SizedBox(height: 28),
+                    CustomButton(
+                      text: 'Send Reset Link',
+                      isLoading: _isLoading,
+                      onPressed: _onSendReset,
+                    ),
+                    const SizedBox(height: 24),
+                    Center(
+                      child: GestureDetector(
+                        onTap: () => Navigator.pop(context),
+                        child: const Text(
+                          'Back to Sign In',
+                          style: TextStyle(
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.onSurface,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
         ),

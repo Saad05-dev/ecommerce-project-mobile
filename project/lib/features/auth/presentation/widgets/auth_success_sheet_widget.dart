@@ -165,18 +165,18 @@ class _AuthSuccessSheetWidgetState extends State<AuthSuccessSheetWidget>
                 widget.title,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontSize: 24,
+                  fontSize: 28,
                   fontWeight: FontWeight.w600,
                   color: AppColors.onSurface,
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 10),
               Text(
                 widget.message,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontSize: 13,
-                  height: 1.45,
+                  fontSize: 14.5,
+                  height: 1.5,
                   color: AppColors.textMuted,
                 ),
               ),

@@ -19,9 +19,9 @@ class AuthToggleWidget extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         curve: Curves.easeOut,
-        width: 36,
-        height: 20,
-        padding: const EdgeInsets.all(2),
+        width: 42,
+        height: 24,
+        padding: const EdgeInsets.all(3),
         decoration: BoxDecoration(
           color: value ? AppColors.primary : AppColors.toggleOff,
           borderRadius: BorderRadius.circular(999),
@@ -31,8 +31,8 @@ class AuthToggleWidget extends StatelessWidget {
           curve: Curves.easeOut,
           alignment: value ? Alignment.centerRight : Alignment.centerLeft,
           child: Container(
-            width: 16,
-            height: 16,
+            width: 18,
+            height: 18,
             decoration: const BoxDecoration(
               color: AppColors.surfaceLowest,
               shape: BoxShape.circle,
