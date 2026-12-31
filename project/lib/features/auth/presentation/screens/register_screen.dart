@@ -66,6 +66,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
           backgroundColor: Colors.green,
         ),
       );
+
+      Navigator.pop(context);
+      ;
     } on FirebaseAuthException catch (e) {
       String message = 'Registration failed';
 
