@@ -57,7 +57,6 @@ class DefaultFirebaseOptions {
     projectId: 'e-commerce-mobile-1b94d',
     storageBucket: 'e-commerce-mobile-1b94d.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyCMwprCgzUYZT1SWKye6c0ezeaqXoS8VD0',
     appId: '1:560389016103:ios:d6f2cfd8f0999b844f1c02',
@@ -66,7 +65,6 @@ class DefaultFirebaseOptions {
     storageBucket: 'e-commerce-mobile-1b94d.firebasestorage.app',
     iosBundleId: 'com.example.project',
   );
-
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyCMwprCgzUYZT1SWKye6c0ezeaqXoS8VD0',
     appId: '1:560389016103:ios:d6f2cfd8f0999b844f1c02',
