@@ -115,14 +115,17 @@ class _LoginScreenState extends State<LoginScreen> {
                           validator: Validators.password,
                         ),
                         const SizedBox(height: 16),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        Wrap(
+                          alignment: WrapAlignment.spaceBetween,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          runSpacing: 8,
                           children: [
                             GestureDetector(
                               onTap: () => setState(
                                 () => _rememberMe = !_rememberMe,
                               ),
                               child: Row(
+                                mainAxisSize: MainAxisSize.min,
                                 children: [
                                   AuthToggleWidget(
                                     value: _rememberMe,
@@ -157,8 +160,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         CustomButton(text: 'Sign In', onPressed: _onSignIn),
                         const Spacer(),
                         const SizedBox(height: 28),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                        Wrap(
+                          alignment: WrapAlignment.center,
+                          crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
                             const Text(
                               "Don't have an account? ",

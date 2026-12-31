@@ -11,5 +11,6 @@ class AppColors {
   static const Color textMuted = Color(0xFF6B6B6B);
   static const Color fieldLabel = Color(0xFF707070);
   static const Color toggleOff = Color(0xFFE0E0E0);
+  static const Color success = Color(0xFF1FC96B);
   static const Color error = Color(0xFFBA1A1A);
 }

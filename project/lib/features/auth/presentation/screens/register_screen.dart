@@ -3,6 +3,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../shared/widgets/custom_button.dart';
 import '../../../../shared/widgets/custom_text_field.dart';
+import '../widgets/auth_success_sheet_widget.dart';
 import '../widgets/auth_toggle_widget.dart';
 import '../widgets/social_auth_row_widget.dart';
 
@@ -36,9 +37,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
       );
       return;
     }
-    // connect to Firebase Auth + save user in MongoDB API here
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Account created')),
+    // connect to Firebase Auth + save user in Firestore here
+    FocusScope.of(context).unfocus();
+    AuthSuccessSheetWidget.show(
+      context,
+      onButtonPressed: () {
+        // navigate to home once HomeScreen is ready
+        Navigator.of(context).pop();
+      },
     );
   }
 
@@ -190,8 +196,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         CustomButton(text: 'Sign Up', onPressed: _onSignUp),
                         const Spacer(),
                         const SizedBox(height: 28),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                        Wrap(
+                          alignment: WrapAlignment.center,
+                          crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
                             const Text(
                               'Already have an account? ',
