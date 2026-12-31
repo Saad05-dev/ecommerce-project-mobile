@@ -4,6 +4,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../shared/widgets/custom_button.dart';
 import '../../../../shared/widgets/custom_text_field.dart';
+import '../widgets/auth_error_banner_widget.dart';
 import '../widgets/auth_toggle_widget.dart';
 import '../widgets/social_auth_row_widget.dart';
 
@@ -19,6 +20,8 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _rememberMe = false;
+  bool _isLoading = false;
+  String? _errorMessage;
 
   @override
   void dispose() {
@@ -27,11 +30,30 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  void _onSignIn() {
+  Future<void> _onSignIn() async {
+    setState(() => _errorMessage = null);
     if (!_formKey.currentState!.validate()) return;
-    // connect to Firebase Auth service here
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Signed in')),
+
+    setState(() => _isLoading = true);
+    try {
+      // connect to Firebase Auth signInWithEmailAndPassword here
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Signed in')),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _errorMessage = 'Invalid email or password.');
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  void _onGoogleSignIn() {
+    // connect to Firebase Google Sign-In here
+    setState(
+      () => _errorMessage = 'Google Sign-In is not connected to Firebase yet.',
     );
   }
 
@@ -85,8 +107,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         const SizedBox(height: 28),
                         SocialAuthRowWidget(
-                          onGoogleTap: () {}, // hook up Google sign-in
-                          onAppleTap: () {}, // hook up Apple sign-in
+                          isLoading: _isLoading,
+                          onGoogleTap: _onGoogleSignIn,
                         ),
                         const SizedBox(height: 20),
                         const Text(
@@ -144,7 +166,10 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                             ),
                             GestureDetector(
-                              onTap: () {}, // add forgot password route
+                              onTap: () => Navigator.pushNamed(
+                                context,
+                                AppRoutes.forgotPassword,
+                              ),
                               child: const Text(
                                 'Forgot Password?',
                                 style: TextStyle(
@@ -156,8 +181,16 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                           ],
                         ),
+                        if (_errorMessage != null) ...[
+                          const SizedBox(height: 16),
+                          AuthErrorBannerWidget(message: _errorMessage!),
+                        ],
                         const SizedBox(height: 24),
-                        CustomButton(text: 'Sign In', onPressed: _onSignIn),
+                        CustomButton(
+                          text: 'Sign In',
+                          isLoading: _isLoading,
+                          onPressed: _onSignIn,
+                        ),
                         const Spacer(),
                         const SizedBox(height: 28),
                         Wrap(

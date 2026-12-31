@@ -4,71 +4,37 @@ import '../../../../core/theme/app_colors.dart';
 
 class SocialAuthRowWidget extends StatelessWidget {
   final VoidCallback? onGoogleTap;
-  final VoidCallback? onAppleTap;
+  final bool isLoading;
 
   const SocialAuthRowWidget({
     super.key,
     this.onGoogleTap,
-    this.onAppleTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: _SocialButton(
-            label: 'Google',
-            icon: const SizedBox(
-              width: 18,
-              height: 18,
-              child: CustomPaint(painter: _GoogleLogoPainter()),
-            ),
-            onTap: onGoogleTap,
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: _SocialButton(
-            label: 'Apple',
-            icon: const Icon(Icons.apple, size: 20, color: AppColors.onSurface),
-            onTap: onAppleTap,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _SocialButton extends StatelessWidget {
-  final String label;
-  final Widget icon;
-  final VoidCallback? onTap;
-
-  const _SocialButton({
-    required this.label,
-    required this.icon,
-    this.onTap,
+    this.isLoading = false,
   });
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
+      width: double.infinity,
       height: 48,
       child: Material(
         color: AppColors.surfaceLowest,
         borderRadius: BorderRadius.circular(999),
         child: InkWell(
           borderRadius: BorderRadius.circular(999),
-          onTap: onTap ?? () {},
-          child: Row(
+          onTap: isLoading ? null : onGoogleTap,
+          child: const Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              icon,
-              const SizedBox(width: 8),
+              SizedBox(
+                width: 18,
+                height: 18,
+                child: CustomPaint(painter: _GoogleLogoPainter()),
+              ),
+              SizedBox(width: 10),
               Text(
-                label,
-                style: const TextStyle(
+                'Continue with Google',
+                style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
                   color: AppColors.onSurface,

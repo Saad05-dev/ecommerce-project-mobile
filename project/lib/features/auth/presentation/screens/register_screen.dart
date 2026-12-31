@@ -3,6 +3,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../shared/widgets/custom_button.dart';
 import '../../../../shared/widgets/custom_text_field.dart';
+import '../widgets/auth_error_banner_widget.dart';
 import '../widgets/auth_success_sheet_widget.dart';
 import '../widgets/auth_toggle_widget.dart';
 import '../widgets/social_auth_row_widget.dart';
@@ -20,6 +21,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _agreeTerms = true;
+  bool _isLoading = false;
+  String? _errorMessage;
 
   @override
   void dispose() {
@@ -29,22 +32,40 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
-  void _onSignUp() {
+  Future<void> _onSignUp() async {
+    setState(() => _errorMessage = null);
     if (!_formKey.currentState!.validate()) return;
     if (!_agreeTerms) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please accept Terms & Privacy Policy')),
-      );
+      setState(() => _errorMessage = 'Please accept Terms & Privacy Policy.');
       return;
     }
-    // connect to Firebase Auth + save user in Firestore here
-    FocusScope.of(context).unfocus();
-    AuthSuccessSheetWidget.show(
-      context,
-      onButtonPressed: () {
-        // navigate to home once HomeScreen is ready
-        Navigator.of(context).pop();
-      },
+
+    setState(() => _isLoading = true);
+    try {
+      // connect to Firebase Auth + save user in Firestore here
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+      FocusScope.of(context).unfocus();
+      await AuthSuccessSheetWidget.show(
+        context,
+        onButtonPressed: () {
+          // navigate to home once HomeScreen is ready
+          if (mounted) Navigator.of(context).pop();
+        },
+      );
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _errorMessage = 'Could not create account. Try again.');
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  void _onGoogleSignUp() {
+    // connect to Firebase Google Sign-In here
+    setState(
+      () => _errorMessage = 'Google Sign-In is not connected to Firebase yet.',
     );
   }
 
@@ -112,8 +133,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         ),
                         const SizedBox(height: 28),
                         SocialAuthRowWidget(
-                          onGoogleTap: () {}, // hook up Google sign-up
-                          onAppleTap: () {}, // hook up Apple sign-up
+                          isLoading: _isLoading,
+                          onGoogleTap: _onGoogleSignUp,
                         ),
                         const SizedBox(height: 20),
                         const Text(
@@ -192,8 +213,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             ],
                           ),
                         ),
+                        if (_errorMessage != null) ...[
+                          const SizedBox(height: 16),
+                          AuthErrorBannerWidget(message: _errorMessage!),
+                        ],
                         const SizedBox(height: 24),
-                        CustomButton(text: 'Sign Up', onPressed: _onSignUp),
+                        CustomButton(
+                          text: 'Sign Up',
+                          isLoading: _isLoading,
+                          onPressed: _onSignUp,
+                        ),
                         const Spacer(),
                         const SizedBox(height: 28),
                         Wrap(

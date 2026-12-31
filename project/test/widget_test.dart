@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:project/main.dart';
 
 void main() {
-  testWidgets('Login navigates to Sign Up and shows success sheet',
+  testWidgets('Auth screens navigation, forgot password, and success sheet',
       (WidgetTester tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1.0;
@@ -12,7 +12,19 @@ void main() {
 
     await tester.pumpWidget(const MyApp());
     expect(find.text('Welcome Back'), findsOneWidget);
+    expect(find.text('Continue with Google'), findsOneWidget);
+    expect(find.text('Apple'), findsNothing);
 
+    // Forgot Password opens cleanly
+    final forgotLink = find.text('Forgot Password?');
+    await tester.ensureVisible(forgotLink);
+    await tester.tap(forgotLink);
+    await tester.pumpAndSettle();
+    expect(find.text('Send Reset Link'), findsOneWidget);
+    await tester.tap(find.text('Back to Sign In'));
+    await tester.pumpAndSettle();
+
+    // Sign Up flow shows animated success sheet
     final signUpLink = find.text('Sign Up');
     await tester.ensureVisible(signUpLink);
     await tester.tap(signUpLink);
@@ -27,6 +39,10 @@ void main() {
     final signUpBtn = find.widgetWithText(ElevatedButton, 'Sign Up');
     await tester.ensureVisible(signUpBtn);
     await tester.tap(signUpBtn);
+    await tester.pump();
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+
+    await tester.pump(const Duration(milliseconds: 600));
     await tester.pumpAndSettle();
 
     expect(find.text('Successful!'), findsOneWidget);
